@@ -2,7 +2,7 @@
 import { useState, useCallback } from "react";
 // import "./styles/Work.css";
 import WorkImage from "./WorkImage";
-import { MdArrowBack, MdArrowForward } from "react-icons/md";
+import { MdArrowBack, MdArrowForward, MdPlayCircle } from "react-icons/md";
 
 const projects = [
   {
@@ -11,7 +11,8 @@ const projects = [
     tools: 'Python, LangGraph, Qdrant Cloud, FastAPI, PostgreSQL, React Flow',
     description: 'Built a full-stack AI SaaS platform that automatically visualizes codebase architecture, generating interactive structural maps to help developers understand code relations instantly. Implemented semantic search (RAG) with a Qdrant vector database enabling repository-aware Q&A, and integrated an automated AI auditor for bug, performance, and security vulnerability scanning.',
     image: '/images/repomind.png',
-    link: 'https://github.com/CoderAnush/RepoMind'
+    link: 'https://github.com/CoderAnush/RepoMind',
+    demoVideo: '/videos/repomind_demo.mp4'
   },
   {
     title: 'AI-Based Gas & Smoke Early Warning System',
@@ -19,7 +20,8 @@ const projects = [
     tools: 'STM32, FastAPI, scikit-learn, UART, Random Forest',
     description: 'Developed a real-time early warning system with STM32 microcontrollers and a FastAPI ML service. Trained a Random Forest classifier on 28,000+ sensor readings to detect hazardous events with 97.15% accuracy and 100% recall. Features a bidirectional command protocol for hardware actuation before critical thresholds are crossed.',
     image: '/images/openlab-dashboard.svg',
-    link: 'https://github.com/CoderAnush/OPENLAB-PROJECT'
+    link: 'https://github.com/CoderAnush/OPENLAB-PROJECT',
+    demoVideo: '/videos/gas_warning_demo.mp4'
   },
   {
     title: 'Biomedical Waste Segregation & Bin Recommendation',
@@ -27,7 +29,8 @@ const projects = [
     tools: 'Python, YOLOv11, Roboflow, OpenCV, Power BI, Streamlit',
     description: 'AI-powered biomedical waste monitoring system using YOLOv11 and Roboflow for real-time object detection. Automatically classifies waste items into 8 categories and recommends the correct disposal bin. Achieved 95.5% mAP@50 with 91.4% Precision and 95.4% Recall. Features CSV logging and Power BI dashboards for analytics.',
     image: '/images/bio-waste-app.png',
-    link: '/project_report.pdf'
+    link: '/project_report.pdf',
+    demoVideo: '/videos/biowaste_demo.mp4'
   },
   {
     title: 'Neural Network Compiler',
@@ -87,9 +90,26 @@ const projects = [
   }
 ];
 
+const getEmbedUrl = (url: string) => {
+  if (url.includes("youtube.com/watch")) {
+    const urlParams = new URLSearchParams(new URL(url).search);
+    return `https://www.youtube.com/embed/${urlParams.get("v")}`;
+  }
+  if (url.includes("youtu.be/")) {
+    const id = url.split("youtu.be/")[1]?.split("?")[0];
+    return `https://www.youtube.com/embed/${id}`;
+  }
+  if (url.includes("vimeo.com/")) {
+    const id = url.split("vimeo.com/")[1]?.split("?")[0];
+    return `https://player.vimeo.com/video/${id}`;
+  }
+  return url;
+};
+
 const Work = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
+  const [selectedVideo, setSelectedVideo] = useState<string | null>(null);
 
   const goToSlide = useCallback(
     (index: number) => {
@@ -158,12 +178,39 @@ const Work = () => {
                         <h4>{project.title}</h4>
                         <p className="carousel-category">
                           {project.category}
-                        </p>                        <p className="carousel-description" style={{ fontSize: '14px', color: '#ccc', margin: '15px 0', lineHeight: '1.5' }}>
+                        </p>
+                        <p className="carousel-description" style={{ fontSize: '14px', color: '#ccc', margin: '15px 0', lineHeight: '1.5' }}>
                           {project.description}
-                        </p>                        <div className="carousel-tools">
+                        </p>
+                        <div className="carousel-tools">
                           <span className="tools-label">Tools & Features</span>
                           <p>{project.tools}</p>
                         </div>
+                        {project.demoVideo && (
+                          <button
+                            onClick={() => setSelectedVideo(project.demoVideo || null)}
+                            className="watch-demo-btn"
+                            style={{
+                              marginTop: '20px',
+                              padding: '10px 20px',
+                              background: 'rgba(94, 234, 212, 0.05)',
+                              border: '1px solid var(--accentColor)',
+                              borderRadius: '8px',
+                              color: 'var(--accentColor)',
+                              cursor: 'pointer',
+                              fontWeight: '500',
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              gap: '8px',
+                              alignSelf: 'flex-start',
+                              transition: 'all 0.3s ease'
+                            }}
+                            data-cursor="disable"
+                          >
+                            <MdPlayCircle style={{ fontSize: '20px' }} />
+                            Watch Demo
+                          </button>
+                        )}
                       </div>
                     </div>
                     <div className="carousel-image-wrapper">
@@ -194,6 +241,30 @@ const Work = () => {
           </div>
         </div>
       </div>
+
+      {/* Video Demo Modal */}
+      {selectedVideo && (
+        <div className="video-modal-overlay" onClick={() => setSelectedVideo(null)}>
+          <div className="video-modal-content" onClick={(e) => e.stopPropagation()}>
+            <button className="video-modal-close" onClick={() => setSelectedVideo(null)}>
+              &times;
+            </button>
+            <div className="video-player-container">
+              {selectedVideo.includes("youtube.com") || selectedVideo.includes("youtu.be") || selectedVideo.includes("vimeo.com") ? (
+                <iframe
+                  src={getEmbedUrl(selectedVideo)}
+                  title="Project Demo"
+                  frameBorder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                ></iframe>
+              ) : (
+                <video src={selectedVideo} controls autoPlay></video>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
