@@ -1,5 +1,6 @@
 "use client";
 import { useState, useCallback } from "react";
+import { createPortal } from "react-dom";
 // import "./styles/Work.css";
 import WorkImage from "./WorkImage";
 import { MdArrowBack, MdArrowForward, MdPlayCircle } from "react-icons/md";
@@ -243,7 +244,7 @@ const Work = () => {
       </div>
 
       {/* Video Demo Modal */}
-      {selectedVideo && (
+      {selectedVideo && typeof document !== "undefined" && createPortal(
         <div className="video-modal-overlay" onClick={() => setSelectedVideo(null)}>
           <div className="video-modal-content" onClick={(e) => e.stopPropagation()}>
             <button className="video-modal-close" onClick={() => setSelectedVideo(null)}>
@@ -263,7 +264,8 @@ const Work = () => {
               )}
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );
