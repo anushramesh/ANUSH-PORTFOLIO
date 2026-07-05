@@ -7,3 +7,6 @@ out
 .vscode
 coverage
 dist
+
+# Exclude large video assets exceeding GitHub limits
+public/videos/repomind_demo.mp4
