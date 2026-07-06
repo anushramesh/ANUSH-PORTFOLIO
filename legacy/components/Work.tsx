@@ -260,7 +260,10 @@ const Work = () => {
                   allowFullScreen
                 ></iframe>
               ) : (
-                <video src={selectedVideo} controls autoPlay></video>
+                <video key={selectedVideo} controls autoPlay muted playsInline preload="auto">
+                  <source src={selectedVideo} type="video/mp4" />
+                  Your browser does not support the video tag.
+                </video>
               )}
             </div>
           </div>
