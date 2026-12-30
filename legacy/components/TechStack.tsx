@@ -108,7 +108,7 @@ const TechStack = () => {
           Currently practicing Data Structures and Algorithms on LeetCode, focusing on core patterns and problem-solving skills.
         </p>
         <div className="dsa-links" style={{ display: 'flex', gap: '20px', justifyContent: 'center', flexWrap: 'wrap' }}>
-          <a href="https://github.com/CoderAnush/LEETCODE-SOLUTIONS" target="_blank" rel="noreferrer" className="marquee-item" style={{
+          <a href="https://github.com/anushramesh/LEETCODE-SOLUTIONS" target="_blank" rel="noreferrer" className="marquee-item" style={{
             padding: '12px 24px', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', 
             borderRadius: '10px', color: '#fff', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '10px',
             flexDirection: 'row', width: 'auto', height: 'auto', fontWeight: 'bold'
@@ -116,7 +116,7 @@ const TechStack = () => {
             <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg" alt="GitHub" className="github-icon" style={{ width: '24px', height: '24px', margin: 0 }} />
             LeetCode Solutions
           </a>
-          <a href="https://github.com/CoderAnush/GFG-SOLUTIONS" target="_blank" rel="noreferrer" className="marquee-item" style={{
+          <a href="https://github.com/anushramesh/GFG-SOLUTIONS" target="_blank" rel="noreferrer" className="marquee-item" style={{
              padding: '12px 24px', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', 
              borderRadius: '10px', color: '#fff', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '10px',
              flexDirection: 'row', width: 'auto', height: 'auto', fontWeight: 'bold'

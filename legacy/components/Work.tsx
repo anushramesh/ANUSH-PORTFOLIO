@@ -12,7 +12,7 @@ const projects = [
     tools: 'Python, LangGraph, Qdrant Cloud, FastAPI, PostgreSQL, React Flow',
     description: 'Built a full-stack AI SaaS platform that automatically visualizes codebase architecture, generating interactive structural maps to help developers understand code relations instantly. Implemented semantic search (RAG) with a Qdrant vector database enabling repository-aware Q&A, and integrated an automated AI auditor for bug, performance, and security vulnerability scanning.',
     image: '/images/repomind.png',
-    link: 'https://github.com/CoderAnush/RepoMind',
+    link: 'https://github.com/anushramesh/RepoMind',
     demoVideo: '/videos/repomind_demo.mp4'
   },
   {
@@ -21,7 +21,7 @@ const projects = [
     tools: 'STM32, FastAPI, scikit-learn, UART, Random Forest',
     description: 'Developed a real-time early warning system with STM32 microcontrollers and a FastAPI ML service. Trained a Random Forest classifier on 28,000+ sensor readings to detect hazardous events with 97.15% accuracy and 100% recall. Features a bidirectional command protocol for hardware actuation before critical thresholds are crossed.',
     image: '/images/openlab-dashboard.svg',
-    link: 'https://github.com/CoderAnush/OPENLAB-PROJECT',
+    link: 'https://github.com/anushramesh/OPENLAB-PROJECT',
     demoVideo: '/videos/gas_warning_demo.mp4'
   },
   {
@@ -39,7 +39,7 @@ const projects = [
     tools: 'Python, PyTorch, DFA, Graph Optimization, Benchmarking',
     description: 'Implemented a custom compiler leveraging Deterministic Finite Automata to parse, optimize, and transform neural network execution graphs, reducing operations and memory overhead.',
     image: '/images/nn-compiler.svg',
-    link: 'https://github.com/CoderAnush/Compiling-Neural-Network-Models-Using-Automata-Theory'
+    link: 'https://github.com/anushramesh/Compiling-Neural-Network-Models-Using-Automata-Theory'
   },
   {
     title: 'AutoIntern AI',
@@ -47,7 +47,7 @@ const projects = [
     tools: 'FastAPI, Scrapy, React, PostgreSQL, Redis, Elasticsearch, BERT',
     description: 'Architected a scalable semantic search platform aggregating thousands of job listings, using BERT embeddings and Elasticsearch to match students with internships using NLP context.',
     image: '/images/autointern.svg',
-    link: 'https://github.com/CoderAnush/AutoIntern'
+    link: 'https://github.com/anushramesh/AutoIntern'
   },
   {
     title: 'Live Sign Language Transcript',
@@ -55,7 +55,7 @@ const projects = [
     tools: 'Python, MediaPipe, LSTM, OpenCV',
     description: 'Developed an LSTM-based neural network leveraging MediaPipe to translate sign language gestures into text in real-time, bridging communication gaps.',
     image: '/images/sign-lang.svg',
-    link: 'https://github.com/CoderAnush/LIVE-SIGN-LANGUAGE-TRANSCRIPT'
+    link: 'https://github.com/anushramesh/LIVE-SIGN-LANGUAGE-TRANSCRIPT'
   },
   {
     title: 'Movie Recommendation System',
@@ -63,7 +63,7 @@ const projects = [
     tools: 'Python, scikit-learn, Pandas, NLTK',
     description: 'Built a hybrid recommendation system using ML and fuzzy logic to deliver personalized movie suggestions, improving relevance based on user preferences.',
     image: '/images/movie-rec.png',
-    link: 'https://github.com/CoderAnush/MOVIE-RECOMMENDATION-SYSTEM'
+    link: 'https://github.com/anushramesh/MOVIE-RECOMMENDATION-SYSTEM'
   },
   {
     title: 'Cricket Match Predictor',
@@ -71,7 +71,7 @@ const projects = [
     tools: 'Python, XGBoost, Pandas, Numpy',
     description: 'Engineered an XGBoost classification model to predict live T20 cricket match outcomes, providing real-time probability estimates with high accuracy.',
     image: '/images/cricket.svg',
-    link: 'https://github.com/CoderAnush/ML-PROJECT'
+    link: 'https://github.com/anushramesh/ML-PROJECT'
   },
   {
     title: 'IoT Fire Suppression System',
@@ -79,7 +79,7 @@ const projects = [
     tools: 'ESP32, Raspberry Pi Pico, Arduino, MQTT, HTML/CSS/JavaScript',
     description: 'Constructed an automated hazard monitoring system using MQTT protocols for real-time alerting and physical fire suppression deployment.',
     image: '/images/iot-fire.svg',
-    link: 'https://github.com/CoderAnush/IoT-Based-Indoor-Hazard-Monitoring-and-Automated-Fire-Suppression-System-Using-MQTT'
+    link: 'https://github.com/anushramesh/IoT-Based-Indoor-Hazard-Monitoring-and-Automated-Fire-Suppression-System-Using-MQTT'
   },
   {
     title: '3D Interactive Portfolio',
@@ -87,7 +87,7 @@ const projects = [
     tools: 'Next.js, Three.js, TypeScript, GSAP',
     description: 'Designed an immersive web experience with custom 3D models and animations, showcasing technical expertise in frontend performance optimization.',
     image: '/images/portfolio.jpg',
-    link: 'https://github.com/CoderAnush/ANUSH-PORTFOLIO'
+    link: 'https://github.com/anushramesh/ANUSH-PORTFOLIO'
   }
 ];
 

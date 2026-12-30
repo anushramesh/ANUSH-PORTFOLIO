@@ -37,7 +37,7 @@
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/CoderAnush/PORTFOLIO.git
+git clone https://github.com/anushramesh/PORTFOLIO.git
 cd PORTFOLIO
 
 # 2. Install dependencies
@@ -91,5 +91,5 @@ npm run type-check # Run TypeScript type checker
 
 ---
 
-Built with ❤️ by [Anush Ramesh](https://github.com/CoderAnush)
+Built with ❤️ by [Anush Ramesh](https://github.com/anushramesh)
 
